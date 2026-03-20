@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>LEARNING HTML</title>
+  <style>
+body {
+  font-family: "Yuji Mai", serif;
+}
+    * {
+      box-sizing: border-box;
+    }
+    .div-style {
+      background: black;
+      color: white;
+    }
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    aside {
+      background-color: #f0f0f0;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      width: 300px;
+      margin: 20px;
+    }
+    .yuji-mai-regular {
+      font-family: "Yuji Mai", serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+.Divstyle{
+	background: black;
+	color: white;
+}
+main {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+aside {
+	background-color: #f0f0f0;
+	padding: 20px;
+	border: 1px solid #ddd;
+	border-radius: 10px;
+	width: 300px;
+	margin: 20px;
+}
+.extra-bold-FONT {
+	font-weight: 900;
+}
+.bold-FONT {
+	font-weight: bold;
+}
+.semi-bold-FONT {
+	font-weight: 600;
+}
+.medium-FONT {
+	font-weight: 500;
+}
+#canvas {
+	border: 1px solid #000;
+}
+  </style>
+   <link rel="icon" type="image/x-icon" href="https://cdn.iconscout.com/icon/free/png-256/free-html-5-logo-icon-download-in-svg-png-gif-file-formats--programming-langugae-language-pack-logos-icons-1175208.png?f=webp&w=256">
+</head>
+<body>
+<script>
+  let password = prompt("This is an example of how to make a password using JavaScript. Type the password shown in the 'Hint' section to enter. Look at the code in the file to learn how it works. \n\nHint: \"HTML:5\"");
+  if (password != "HTML:5") {
+    window.location = "error.html";
+  }
+// Harish says "var or let can be used". var is a global scope. let is a block scope. const cannot be used because, it is only used in constants which are numbers (values cannot be changed).
+</script>
+<div class="Divstyle">
+<center>
+<br><br><br><br>
+<h1> 
+<img src="https://cdn.iconscout.com/icon/free/png-256/free-html-5-logo-icon-download-in-svg-png-gif-file-formats--programming-langugae-language-pack-logos-icons-1175208.png?f=webp&w=256">
+<br>
+LEARNING HTML 
+<br>
+MOST POWERFUL HTML PRACTICE PAGE FOR ADVANCED HTML CSS & JS PRACTICE
+</h1>
+<br><br><br>
+<h2>
+NOTE: This is an ERROR FREE page. The Errors in this page are not considered actually as errors. They are considered as Practice. 
+</h2>
+<br><br><br><br>
+</center>
+</div>
+<br><br><br><br>
+<div>
+<center>
+<img src="https://media.lordicon.com/icons/wired/gradient/1321-html-5-code-language.gif">
+</center>
+<br><br>
+
+<!--
+
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================
+
+===========================================================================================================================================================================================================================================
+-->
+
+<p>
+	<b>The Content Starts Here</b>
+</p>
+	<hr>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+NOTE: 
+<br>
+The container class sets a boundary for the tools. If container class, all will be in a particular location. Else, All will be created overlapping. 
+<br>
+Can't implement it properly in this website. Crate a separate website.
+<br><br>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border: 1px solid black;
+            margin: 20px;
+            display: inline-block;
+        }
+        .drag-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: blue;
+            cursor: move;
+        }
+        .rotate-square {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(0deg);
+            width: 50px;
+            height: 50px;
+            background-color: red;
+            cursor: grab;
+        }
+        .slide-triangle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateX(0px);
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 50px solid green;
+            cursor: grab;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="drag-container">
+        <div class="drag-circle"></div>
+    </div>
+    <div class="container" id="rotate-container">
+        <div class="rotate-square"></div>
+    </div>
+    <div class="container" id="slide-container">
+        <div class="slide-triangle"></div>
+    </div>
+    <script>
+let activeElement = null;
+let offsetX = 0;
+let offsetY = 0;
+let angle = 0;
+document.addEventListener('mousedown', (e) => {
+    if (e.target.classList.contains('drag-circle')) {
+        activeElement = e.target;
+        let rect = activeElement.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+    } else if (e.target.classList.contains('rotate-square')) {
+        activeElement = e.target;
+        let rect = activeElement.getBoundingClientRect();
+        let centerX = rect.left + activeElement.offsetWidth / 2;
+        let centerY = rect.top + activeElement.offsetHeight / 2;
+        let x = e.clientX - centerX;
+        let y = e.clientY - centerY;
+        angle = Math.atan2(y, x) * (180 / Math.PI);
+    } else if (e.target.classList.contains('slide-triangle')) {
+        activeElement = e.target;
+        let rect = activeElement.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+    }
+});
+document.addEventListener('mousemove', (e) => {
+    if (activeElement) {
+        if (activeElement.classList.contains('drag-circle')) {
+            let newX = e.clientX - offsetX;
+            let newY = e.clientY - offsetY;
+            activeElement.style.top = `${newY}px`;
+            activeElement.style.left = `${newX}px`;
+        } else if (activeElement.classList.contains('rotate-square')) {
+            let rect = activeElement.getBoundingClientRect();
+            let centerX = rect.left + activeElement.offsetWidth / 2;
+            let centerY = rect.top + activeElement.offsetHeight / 2;
+            let x = e.clientX - centerX;
+            let y = e.clientY - centerY;
+            let newAngle = Math.atan2(y, x) * (180 / Math.PI);
+            activeElement.style.transform = `translate(-50%, -50%) rotate(${newAngle - angle}deg)`;
+        } else if (activeElement.classList.contains('slide-triangle')) {
+            let activeElement = null;
+document.addEventListener('mousedown', (e) => {
+    if (e.target.classList.contains('slide-triangle')) {
+        activeElement = e.target;
+        offsetX = e.clientX - activeElement.offsetLeft;
+    }
+});
+document.addEventListener('mousemove', (e) => {
+    if (activeElement) {
+        let newX = e.clientX - offsetX;
+        if (newX > 0 && newX < window.innerWidth - activeElement.offsetWidth) {
+            activeElement.style.left = `${newX}px`;
+        }
+    }
+});
+document.addEventListener('mouseup', () => {
+    activeElement = null;
+});
+        }
+    }
+});
+document.addEventListener('mouseup', () => {
+    activeElement = null;
+});
+    </script>
+</body>
+</html>
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<head>
+<style>
+.classname1{
+  width: 300px;
+  height: 300px;
+  object-fit: fill;
+}
+.classname2{
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+}
+.classname3{
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+}
+.classname4{
+  width: 300px;
+  height: 300px;
+  object-fit: none;
+}
+.classname5{
+  width: 200px;
+  height: 200px;
+  object-fit: scale-down;
+}
+</style>
+</head>
+<body>
+<div>
+  <img class="classname1" src="https://static1.moviewebimages.com/wordpress/wp-content/uploads/2024/01/garfield_movie_ver2_xlg.jpg"> 
+  <img class="classname2" src="https://static1.moviewebimages.com/wordpress/wp-content/uploads/2024/01/garfield_movie_ver2_xlg.jpg">  
+  <img class="classname3" src="https://static1.moviewebimages.com/wordpress/wp-content/uploads/2024/01/garfield_movie_ver2_xlg.jpg">
+  <img class="classname4" src="https://static1.moviewebimages.com/wordpress/wp-content/uploads/2024/01/garfield_movie_ver2_xlg.jpg">
+  <img class="classname5" src="https://static1.moviewebimages.com/wordpress/wp-content/uploads/2024/01/garfield_movie_ver2_xlg.jpg">
+</div>
+</body>
+</html>
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<li> 
+Anchor Tag &lt;a href=""; &gt; & Map Tag 
+<br><br>
+MAP TAG 
+<br><br>
+
+&lt;map&gt; <br>
+&nbsp &nbsp &lt;area shape="" coords="" href="" &gt; <br>
+&lt;/map&gt; <br><br>
+&lt;img src="" usemap="#_____" style=""&gt;
+
+</li>
+<br><br><br>
+
+
+
+
+
+
+
+<body>
+<p><abbr title="HyperText Markup Language">HTML - Abbr Tag just underlines the text dotted. The user should understand that the underlined text has an abbrivation </abbr> <br><br>
+
+
+
+
+
+
+
+<p>Frame Tags - Two Frames in a Frame Set. The iframe works good. But the frame is having errors.</p>
+<br>
+<frameset cols="50%, 50%">
+  <frame src="file:///C:/Users/HP/OneDrive/Desktop/Wheel%20Sample.html" title="My Frame">
+  <iframe src="file:///C:/Users/HP/OneDrive/Desktop/Wheel%20Sample.html" width="30%" height="420">
+    <p>iFrame content</p>
+  </iframe>
+</frameset>
+
+
+
+
+
+<br><br><br>
+<center>
+GAME DEVELOPMENT
+<br><br>
+	<canvas id="canvas"></canvas>
+</center>
+  <script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = 400;
+canvas.height = 300;
+
+const ball = {
+  x: canvas.width / 2,
+  y: canvas.height / 2,
+  radius: 20,
+  color: '#ccc',
+  velocity: {
+    x: 0,
+    y: 0
+  },
+  gravity: 0.5, // 0.1 to 9.8 (10 or above, can be used, but cannot be differentiated)
+  bounceFactor: -0.7 // 0 to 1 recommended for 2d bounce effect. -1 to 0 recommended for realistic bounce effect.
+};
+
+function drawBall() {
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+  ctx.fillStyle = ball.color;
+  ctx.fill();
+}
+
+function updateBall() {
+  ball.velocity.y += ball.gravity;
+  ball.x += ball.velocity.x;
+  ball.y += ball.velocity.y;
+
+  if (ball.y + ball.radius > canvas.height) {
+    ball.y = canvas.height - ball.radius;
+    ball.velocity.y = ball.velocity.y * ball.bounceFactor;
+  }
+
+  if (ball.x - ball.radius < 0) {
+    ball.x = ball.radius;
+    ball.velocity.x = -ball.velocity.x;
+  } else if (ball.x + ball.radius > canvas.width) {
+    ball.x = canvas.width - ball.radius;
+    ball.velocity.x = -ball.velocity.x;
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  switch (e.key) { 
+  //y for y axis, x for a axis
+    case 'ArrowUp':
+      ball.y -= 50;
+      break;
+    case 'ArrowDown':
+      ball.y += 50;
+      break;
+    case 'ArrowLeft':
+      ball.x -= 20;
+      break;
+    case 'ArrowRight':
+      ball.x += 20;
+      break;
+  }
+});
+
+function loop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawBall();
+  updateBall();
+  requestAnimationFrame(loop);
+}
+
+loop();
+  </script>
+
+
+<br><br><br>
+
+<param>
+Param Tag - Text Within Param Tag
+</param>
+
+
+<br><br>
+Text Outside Param Tag
+<br><br><br><br>
+
+
+
+
+
+<p>Samp Tag Output: <samp>Error: Text within Samp Tag</samp></p>
+
+
+& & & & & & - Using &
+<br><br>
+&amp; &amp; &amp; &amp; &amp; &amp; - Using "&amp;amp;" syntax 
+<br><br>
+<p>The &amp; symbol is created using the line &amp;amp;
+<br>There are two ways to create & symbol in HTML. &amp;amp; is used to create an &amp; symbol. Else the symbol can be created just using &. But, it does not work when used with other properties like no break space or any other symbols.
+<br><br>
+<mark>&nbsp vs &amp;nbsp</mark>
+<br>
+&amp;nbsp is used to create tab space. Here the & is created using the code "&amp;amp".
+</p>
+<br><br>
+&nbsp This is "&ampnbsp" which is no break space used to create tab.
+<br><br>
+&nbsp &nbsp &nbsp &nbsp This is "&ampemsp" which is em space used to create double tab. In some HTML Documents, the "&emsp" is not accepted. So that, we can use block codes as an alternative.
+<blockquote> This is a blockquote example. This can be used to give tab spaces in a formal way.</blockquote>
+<br><br>
+MARK TAG <br><br>
+<mark>Text Inside &lt;mark> Tag</mark>
+<br><br><br>
+
+</body>
+
+
+
+
+
+<html>
+<head>
+<style>
+code {
+  font-family: Consolas,"courier new";
+  color: crimson;
+  background-color: #f1f1f1;
+  padding: 2px;
+  font-size: 105%;
+}
+</style>
+</head>
+<body>
+CODE TAG
+<br>
+<p>The HTML <code>button</code> tag defines a clickable button.</p>
+<p>The CSS <code>background-color</code> property defines the background color of an element.</p>
+
+<br><br><br><br><br><br><br><br><br>
+<CODE>
+&lt;! DOCTYPE html&gt;
+<br>
+&lt;html lang="en"&gt; 
+<br>
+&lt;! -- This is not an actual webpage and there is no error in the below HTML Code in using tags --&gt;
+<br>
+&lt;p&gt; <br>
+Hi <br>
+&lt;/p&gt; <br>
+&lt;/html&gt;    
+</CODE>
+
+</body>
+</html>
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br>
+
+Syntax to create coded segments
+<br><br>
+CSS
+<br><br>
+<code>
+&lt;style&gt;<br>
+code {<br>
+  font-family: Consolas,"courier new";<br>
+  color: crimson;<br>
+  background-color: #f1f1f1;<br>
+  padding: 2px;<br>
+  font-size: 105%;<br>
+}<br>
+&lt;/style&gt;<br>
+</code>
+
+
+<br><br>
+HTML
+<br><br>
+<code>
+&lt;code&gt;<br>
+<br>
+Code block content<br>
+<br>
+&lt;/code&gt;<br>
+<br>
+
+
+</code>
+
+
+<br><br><br>
+<br><br><br>
+&amp lt; is used to create &lt;
+&amp gt; is used to create &gt;
+<br> &lt;br&gt;
+
+<br><br><br><br>
+<i> Italic tag &lt;i&gt;</i>
+<br>
+<em> Emphasis tag &lt;em&gt;</em>
+<br><br><br><br>
+
+
+<h3>Base Tag</h3>
+<base> Text inside Base Tag </base>
+<p>
+<br>
+Base Tag: Used in deployment when you delpoy your website in the Github Repository. Used to indicate your Base Website that is created originally by you in your system while deployment.
+<br><br>
+Relative links (&lt; a href= &quot; about.html &quot; &gt;) will resolve to https://www.gmail.com/about.html instead of the expected location on your own server.<br>
+External links to Gmail will work smoothly.<br>
+No Change in Normal HTML File
+
+<br><br><br><br><br>
+<img src="www.google.com" alt="Google Image">
+<script>
+//Javascript Coding Part
+</script>
+<noscript>
+noscript tag message: No Javascript Found
+</noscript>
+
+
+
+<br><br>
+<br><br>
+<br><br>
+
+
+
+<p>
+
+<b> ASIDE TAG </b>
+
+Similarity:
+Both &lt;div&gt; and &lt;aside&gt; can:
+Group content.
+Apply styling.
+Provide structure.
+Difference:
+Semantic meaning:  &lt;aside> indicates tangential content, while  &lt; div> has no inherent meaning.
+Accessibility: Screen readers and assistive technologies recognize  &lt; aside> as supplementary content.
+Search engine optimization (SEO):  &lt; aside> helps search engines understand page structure.
+When to use  &lt; div> instead of  &lt; aside>:
+No semantic meaning is required.
+Content is not tangentially related.
+When to use  &lt; aside>:
+Content provides additional context.
+Content is secondary to the main content.
+
+<header>
+		<h1>My Blog</h1>
+	</header>
+	<main>
+		<section>
+			<h2>Main Article</h2>
+			<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet nulla auctor, vestibulum magna sed, convallis ex.</p>
+			<p>Cras ultricies ligula sed magna dictum porta. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p>
+		</section>
+		<aside>
+			<h2>Related Resources</h2>
+			<ul>
+				<li><a href="#">Article 1: Introduction to HTML</a></li>
+				<li><a href="#">Article 2: CSS Basics</a></li>
+				<li><a href="#">Article 3: JavaScript Fundamentals</a></li>
+			</ul>
+			<p>Follow me on social media:</p>
+			<ul>
+				<li><a href="#">Twitter</a></li>
+				<li><a href="#">Facebook</a></li>
+				<li><a href="#">Instagram</a></li>
+			</ul>
+		</aside>
+	</main>
+	<footer>
+		<p>&copy; 2024 My Blog</p>
+	</footer>
+
+</p>
+
+<br><br><br><br>
+
+<!-- FIGURE TAG -->
+<figure>
+  <img src="https://cdn.worldvectorlogo.com/logos/hackerrank.svg" alt="An image" style="width: 10%; height: 10%;">
+  <figcaption> Hackerrank - Figure tag </figcaption>
+</figure>
+<!-- FIGURE TAG CLOSE -->
+<BR><BR>
+<!-- ANCHOR IMAGE -->
+<a href="https://www.hackerrank.com/">
+<img src="https://cdn.worldvectorlogo.com/logos/hackerrank.svg" style="width: 10%; height: 10%;">
+</a>
+<!-- ANCHOR IMAGE CLOSE -->
+<BR><BR>
+<!-- MAP TAG -->
+<img src="https://cdn.worldvectorlogo.com/logos/hackerrank.svg" usemap="#image-map" style="width: 10%; height: 10%;">
+<map name="image-map">
+  <area shape="rect" coords="0,0,100,100" href="https://www.hackerrank.com/">
+</map>
+<!-- MAP TAG CLOSE -->
+<BR><BR>
+
+
+
+<p> Anchor Tag vs Map Tag </p>
+<br><br>
+Anchor tag - To link another pg via text (sometimes img), Considers entire img as link
+<br>
+Map tag - To link another pg via img, Uses coords to consider only a part within the img to link via img
+<br>
+
+
+
+<br><br><br><br><br><br>
+<p>Keyboard Tag - To copy, press <kbd>Ctrl + C</kbd>.</p>
+<br><br>
+
+
+<p> Math Tag - Represents Mathematical Functions in a Webpage, Uses xml paths</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+  <mrow>
+    <mi>sin</mi>
+    <mo stretchy="false">(</mo>
+    <mi>x</mi>
+    <mo stretchy="false">)</mo>
+    <mo>=</mo>
+    <mrow>
+      <mi>a</mi>
+      <msup>
+        <mi>x</mi>
+        <mrow>
+          <mn>2</mn>
+        </mrow>
+      </msup>
+    </mrow>
+  </mrow>
+</math>
+
+
+<br><br><br><br>
+METER TAG
+<br>
+<meter min="0" max="100" value="75">75%</meter>
+<br><br><br><br>
+PROGRESS TAG
+<br>
+<progress id="progressBar" value="75" max="100">75%</progress>
+<br><br><br><br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p> Object Tag Used to Connect External Sources - Object Tag for Hackerrank</p>
+<br><br>
+<object data="https://www.hackerrank.com/challenges/plus-minus" 
+        type="text/html" 
+        width="100%" 
+        height="500">
+  <param name="scrolling" value="auto">
+  <param name="frameborder" value="0">
+  <param name="marginwidth" value="0">
+  <param name="marginheight" value="0">
+  <p>Your browser does not support embedded objects.</p>
+</object>
+<br><br>
+<p> Object Tag Used to Connect External Sources - Object Tag for Doraemon Image</p>
+<br><br>
+<object data="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKnFOxx26wbBCcIZuI5nYEhLdKmyx8C4hFFg&s"
+        type="img/jpeg" 
+        width="100%" 
+        height="500">
+  <param name="scrolling" value="auto">
+  <param name="frameborder" value="0">
+  <param name="marginwidth" value="0">
+  <param name="marginheight" value="0">
+  <p>Your browser does not support embedded objects.</p>
+</object>
+
+<br><br><br>
+
+<p>
+OUTPUT TAG 
+<br><br> 
+Sets a Default Value and shows output. Output changes when value increased or decreased. Check the code: oninput function (which defines add or sub or mul or div), 
+input tag (which gets the input), output tag (which is used to show the output) 
+<br><br>
+The &lt;output> tag in HTML is used to represent the result of a calculation or a process, typically in a form or a calculation.
+  Used for 
+  displaying calculation results. Use the &lt;output> tag to display the result of a calculation, such as a sum, product, or average.
+  Showing form validation results: Use the &lt;output> tag to display the result of form validation, such as an error message or a success message.
+  </p>
+
+<form oninput="result.value = a.valueAsNumber + b.valueAsNumber">
+  <input type="number" id="a" value="a">
+  <input type="number" id="b" value="b">
+  <output for="a b" name="result">c</output>
+</form>
+<form oninput="result.value = a.valueAsNumber - b.valueAsNumber">
+  <input type="number" id="a" value="a">
+  <input type="number" id="b" value="b">
+  <output for="a b" name="result">c</output>
+</form>
+<form oninput="result.value = a.valueAsNumber * b.valueAsNumber">
+  <input type="number" id="a" value="a">
+  <input type="number" id="b" value="b">
+  <output for="a b" name="result">c</output>
+</form>
+<form oninput="result.value = a.valueAsNumber / b.valueAsNumber">
+  <input type="number" id="a" value="a">
+  <input type="number" id="b" value="b">
+  <output for="a b" name="result">c</output>
+</form>
+<br><br>
+
+<br><br><br>
+
+<form>
+  <input type="range" id="slider" min="0" max="100" value="50">
+  <output for="slider" name="slider-value" id="slider-value">50</output>
+</form>
+
+<script>
+  const slider = document.getElementById('slider');
+  const output = document.getElementById('slider-value');
+
+  slider.addEventListener('input', () => {
+    output.value = slider.value;
+  });
+</script>
+
+
+<br><br>
+<p><b>PLACEHOLDER</b>&nbsp &nbsp &nbsp <input type="text" id="textInput" name="textInput" placeholder="Text Input"></p>
+<br><br>
+
+
+ <h1>HTML Input Types</h1>
+    
+    <h2>Standard Input Types:</h2>
+    <ul>
+<li><span>text:</span>
+    <input type="text" id="textInput" name="textInput" placeholder="Text Input">
+  </li>
+  <li><span>password:</span>
+    <input type="password" id="passwordInput" name="passwordInput" placeholder="Password Input">
+  </li>
+  <li><span>email:</span>
+    <input type="email" id="emailInput" name="emailInput" placeholder="Email Input">
+  </li>
+  <li><span>number:</span> 
+    <input type="number" id="numberInput" name="numberInput" placeholder="Number Input">
+  </li>
+  <li><span>tel:</span>
+    <input type="tel" id="telInput" name="telInput" placeholder="Telephone Input">
+  </li>
+  <li><span>url:</span> 
+    <input type="url" id="urlInput" name="urlInput" placeholder="URL Input">
+  </li>
+ <p>
+ 
+The url input type can accept text as well as numbers, but it is not exactly the same as a text input.
+Here are some key differences:
+Validation: Most modern browsers will perform some level of validation on the input value to ensure it is a valid URL. This may include checking for the presence of a protocol (e.g. http:// or https://), a domain name, and a path.
+Auto-completion: Some browsers may provide auto-completion suggestions for URLs, based on the user's browsing history or bookmarks.
+Keyboard: On mobile devices, the url input type may display a different keyboard layout, with keys for common URL characters such as /, ., and -.
+Sanitization: Some browsers may sanitize the input value to prevent certain types of attacks, such as XSS (Cross-Site Scripting).
+In terms of the characters that can be entered, the url input type is generally more restrictive than a text input. For example:
+Spaces are not allowed in URLs, so most browsers will prevent the user from entering spaces in a url input field.
+Certain special characters, such as <, >, and &, may be encoded or escaped in a url input field.
+ </p>
+ <br><br>
+  <li><span>date:</span> Date input field.
+<input type="date" id="dateInput" name="dateInput">
+  </li>
+  <li><span>time:</span> Time input field.
+<input type="time" id="timeInput" name="timeInput">
+  </li>
+  <li><span>datetime-local:</span> Local date and time input field.
+<input type="datetime-local" id="datetimeLocalInput" name="datetimeLocalInput">
+  </li>
+  <li><span>month:</span> Month input field.
+<input type="month" id="monthInput" name="monthInput">
+  </li>
+  <li><span>week:</span> Week input field.
+<input type="week" id="weekInput" name="weekInput">
+  </li>
+    </ul>
+ <p>
+ The tel input type is intended for entering telephone numbers, and while it does not prevent the user from entering text, it is not designed to accept or validate text input.
+In most modern browsers, the tel input type will:
+Display a numeric keypad on mobile devices
+Allow the user to enter numbers, +, -, ., and spaces
+Not prevent the user from entering text, but may display a warning or error message if the input is not a valid phone number
+ </p>
+    <h2>Specialized Input Types:</h2>
+    <ul>
+        <li>
+			<span>checkbox:</span> Checkbox input.
+		</li>
+		<input type="checkbox" id="checkbox" name="checkbox">
+			<label for="checkbox">HTML</label>
+		<input type="checkbox" id="checkbox" name="checkbox">
+			<label for="checkbox">CSS</label>
+		<input type="checkbox" id="checkbox" name="checkbox">
+			<label for="checkbox">JS</label>
+<br><br>
+        <li>
+			<span>radio:</span> Radio button input.
+		</li>
+		<input type="radio" id="radio1" name="radio" value="option1">
+			<label for="radio1">Male</label>
+		<input type="radio" id="radio2" name="radio" value="option2">
+			<label for="radio2">Female</label>
+<br><br>
+        <li>
+			<span>file:</span> File upload input.
+		</li>
+		<input type="file" id="fileUpload" name="fileUpload">
+			<label for="fileUpload">Upload a file!</label>
+<br><br>
+        <li>
+			<span>hidden:</span> Hidden input field.
+		<br> Check the Code Using Inspect. The Actual Text Printed as "Hello" is hidden and will be visible there in the Background.
+		</li>
+		<input type="hidden" id="hiddenField" name="hiddenField" value="Hello">
+<br><br>
+        <li>
+			<span>submit:</span> Submit button.
+		</li>
+		<input type="submit" value="Submit Form">
+<br><br>
+        <li>
+			<span>reset:</span> Reset button.
+		</li>
+		<input type="reset" value="Reset Form">
+<br><br>
+        <li>
+			<span>button:</span> Generic button.
+		</li>
+		<input type="button" value="Click me!" onclick="someJavaScriptFunction()">
+<br><br>
+        <li>
+			<span>image:</span> Image input.
+		</li>
+		<input type="image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcwhPhFEnyOzxoKysVzNiMn245tFGSEBFavA&s" alt="Submit button">
+<br><br>
+    </ul>
+    
+    <h2>HTML5 Input Types:</h2>
+    <ul>
+        <li><span>color:</span> Color picker input.</li>
+		<input type="color" id="colorPicker" name="colorPicker" value="#000000">
+<label for="colorPicker">Select a color:</label>
+        <li><span>range:</span> Slider input.</li>
+		<input type="range" id="volumeControl" name="volumeControl" min="0" max="100" value="50">
+<label for="volumeControl">Volume</label>
+        <li><span>search:</span> Search input field.</li>
+		<input type="search" id="searchQuery" name="searchQuery" placeholder="Search...">
+<label for="searchQuery">Search:</label>
+    </ul>
+
+<br><br><br><br>
+<h3> Picture tag </h3>
+<p> When you adjust (reduce or increase) your screen size, as per the orientation of the screen and screen size, different (more that one) images given as the input will be displayed. </p>
+<p>Dont Use Local Files. Use only img path from internet web.</p>
+<p>Use only px (for better output, avoid using %)</p>
+<picture>
+  <source srcset="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGj0xaTPsP1ZaUsBcBmDxwKJaaqu8C7clAXA&s" media="(min-height: 800px)">
+  <source srcset="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcwhPhFEnyOzxoKysVzNiMn245tFGSEBFavA&s" media="(min-height: 800px)">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGj0xaTPsP1ZaUsBcBmDxwKJaaqu8C7clAXA&s" alt="Image description">
+</picture>
+
+
+<br><br>
+
+
+<h1>The dialog element</h1>
+<dialog open>This is an open dialog window</dialog>
+<p> The &lt;dialog&gt; tag defines a dialog box or subwindow. </p>
+<p> The &lt;dialog&gt; element makes it easy to create popup dialogs and modals on a web page.</p>
+<p>This is some text</p>
+
+<br><br>
+
+<pre>
+------------------------------------
+
+PRE TAG
+
+This text will be displayed
+exactly as written,
+including multiple lines,
+spaces, and tabs.
+
+------------------------------------
+</pre>
+
+<br><br><br><br><br>
+
+<h1>The optgroup element</h1>
+
+<p>The optgroup tag is used to group related options in a drop-down list:</p>
+
+<form>
+  <label for="cars">Choose a car:</label>
+  <select name="cars" id="cars">
+    <optgroup label="Swedish Cars">
+      <option value="volvo">Volvo</option>
+      <option value="saab">Saab</option>
+    </optgroup>
+    <optgroup label="German Cars">
+      <option value="mercedes">Mercedes</option>
+      <option value="audi">Audi</option>
+    </optgroup>
+  </select>
+  <br><br>
+  <input type="submit" value="Submit">
+</form>
+
+<br><br>
+
+<h1>The ruby and rt elements</h1>
+<ruby>
+ a <rt> n </rt>
+</ruby>
+<br><br><br>
+<search>
+  <form>
+    <input name="fsrch" id="fsrch" placeholder="Search Tag">
+  </form>
+</search>
+
+<h3>Figure & Figcaption</h3>
+<figure>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGj0xaTPsP1ZaUsBcBmDxwKJaaqu8C7clAXA&s" alt="Trulli" style="width:20%">
+  <figcaption>Fig.1 - Nobita</figcaption>
+</figure>
+
+<br><br>
+
+<pre>
+
+CODE TO CHANGE FONT STYLE IN HTML USING GOOGLE FONTS
+
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=Playwrite+CU:wght@100..400&amp;family=Sevillana&amp;family=Yuji+Mai&amp;display=swap" rel="stylesheet"&gt;
+  &lt;style&gt;
+  body {
+  font-family: "Yuji Mai", serif;
+}
+    * {
+      box-sizing: border-box;
+    }
+    .div-style {
+      background: black;
+      color: white;
+    }
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    aside {
+      background-color: #f0f0f0;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      width: 300px;
+      margin: 20px;
+    }
+    .yuji-mai-regular {
+      font-family: "Yuji Mai", serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+----------------------
+----------------------
+&lt;/body&gt;
+&lt;/html&gt;
+
+</pre>
+
+<br><br>
+<h1>Font Weights</h1>
+<p class="extra-bold-FONT">Extra Bold Font</p>
+<p class="bold-FONT">Bold Font</p>
+<p class="semi-bold-FONT">Semi Bold Font</p>
+<p class="medium-FONT">Medium Font</p>
+
+<br><br>
+<br><br>
+<br><br>
+<pre>
+
+LOREM IPSUM DOLOR 
+
+o "Lorem ipsum dolor..." is a piece of Latin text that has been used for centuries as a filler text in the printing and design industries.
+o It is often referred to as "Lorem Ipsum" or simply "Lorem."
+o The text is used for visual purposes, such as:
+	
+	Testing layouts: Lorem Ipsum helps designers and typesetters test the layout and appearance of text in a document or design.
+	Filling space: It is used to fill space in a document or design when the actual text is not yet available.
+	Demonstrating fonts: Lorem Ipsum is often used to demonstrate font styles, sizes, and combinations.
+
+o The origin of the text is unclear, but it is believed to have been created by a typesetter in the 15th century. 
+o The text has since become a standard tool in the design and printing industries.
+o This text is often truncated or repeated to fill space, but the below is the original, full text.
+o There are many versions for the text in the field of web designing.
+
+Complete Text:
+
+1.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore 
+magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo 
+consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. 
+Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+Meaning:
+
+Pain itself is a disease. It is cultivated by the elite. But I do ordinary things to pass the time, so that I 
+might avoid pain and achieve great things. So that I might achieve my goals, I do not exercise my labor, unless 
+it is to achieve something pleasant. It is a pleasure to be free from pain, but it is not right to avoid pain by 
+causing harm to others. But those who are in charge are guilty of abandoning their duties, and they are to blame 
+for the pain that results. They are guilty who abandon their duties, and cause pain to others.
+
+2.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque tincidunt lorem at diam tincidunt, eu consectetur
+ex dignissim. Phasellus lobortis lorem eu condimentum malesuada. Nullam porttitor, purus id ultrices ullamcorper,
+neque nunc euismod libero, sit amet pharetra libero dolor nec turpis. Aliquam semper ultricies dictum. Sed 
+sollicitudin ipsum magna. Suspendisse in magna aliquam, condimentum lacus sit amet, sagittis eros. Ut sed nisi
+aliquet, fermentum risus id, blandit ante. Vivamus at mauris gravida, porta risus in, efficitur lectus. In quam 
+orci, tristique sit amet quam egestas, condimentum tincident magna. Nulla viverra eros et lacinia cursus. Ut elit
+turpis, mattis id imperdiet vitae, varius nec nunc.
+
+Meaning:
+
+Pain itself is a disease that's cultivated by the elite. Each ornament is beautiful in its own way, with a 
+distinguished appearance. The lobes are beautiful with a touch of masculine style. No gateway is completely pure, 
+with a simple edge around the ornament. It's not free, but rather painful and twisted. Some ornaments are always 
+beautiful. But comfort is great. It hangs beautifully in a large space, with a lake-like appearance and a bitter 
+arrow. It's paired with a similar wing, a laughing ferment, and a forward-facing ornament. We live with a ripe 
+and mature presence, a laughing gate, and a lectern. In this golden state, an ornament sits with golden things, 
+and great seasoning. No living thing is painful with a running lace. So, it's elite and twisted, with a 
+cmattress-like appearance and a varying, non-negotiable life.
+
+</pre>
+<br><br>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task-01</title>
+</head>
+<body>
+  <h1>An Introduction to HTML</h1>
+  <br>
+  <p>
+    Everry HTML element has <b>HTML tags</b>
+    <br><br>
+    HTML is a type of language that <i>structures content</i> 
+    <br><br>
+    <u>HTML Tags </u> are used to create HTML documents
+    <br><br>
+    <strike>HTML</strike><mark>HyperTextMarkup Language</mark> makes sure the page is usable on a variety of devices and browsers
+    <br><br>
+  </p>
+  <hr>
+  <u><h5>Front end</h5></u>
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScriot</li>
+  </ul>
+  <u><h5>Back end</h5></u>
+  <ul>
+    <li>Python</li>
+    <li>Django</li>
+  </ul>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Promise Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    #result {
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+  <h1>Promise Property in JS</h1>
+  <button id="btn">Click Me!</button>
+  <p id="result"></p>
+
+  <script>
+    // Create a function that returns a Promise
+    function delayedMessage(message) {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          resolve(message);
+        }, 2000);
+      });
+    }
+
+    // Get the button and result elements
+    const btn = document.getElementById('btn');
+    const result = document.getElementById('result');
+
+    // Add an event listener to the button
+    btn.addEventListener('click', () => {
+      // Call the delayedMessage function and handle the Promise
+      delayedMessage('Hello, World!')
+        .then((message) => {
+          result.textContent = message;
+        })
+        .catch((error) => {
+          console.error(error);
+        });
+    });
+  </script>
+</body>
+</html>
+<br><br>
+
+<script>
+console.log("Alwin");
+document.write("Alwin");
+</script>
+
+
+<h1>PSP code</h1>
+<%
+from random import choice
+adjectives = ['good', 'bad']
+%>
+<html>
+<head>
+</head>
+	<body>
+		<p>Hello, <%= choice(adjectives)%> World!</p> 
+	</body>
+</html>
+
+* NOTE: The extension should be index.psp 
+Only then, it will work
+
+<br><br>
+
+    <style>
+        @keyframes spin {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+    </style>
+    <div style="position: absolute; top: 90%; left: 50%; transform: translate(-50%, -50%); animation: spin 1s linear infinite;
+            border: 8px solid #d0d0d0; border-top: 8px solid #3498db; border-radius: 50%; width: 60px; height: 60px;"></div>
+    <div style="position: absolute; top: 100%; left: 50%; transform: translate(-50%, -50%); font-size: 1.9rem;">
+		Loading<br> This loding button does not stop. It is an implementation
+	</div>
+
+
+
+
+
+
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+<div class="Divstyle">
+.
+</div>
+</div>
+</body>
+</html>

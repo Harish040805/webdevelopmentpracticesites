@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<title>Simple Virtual DOM</title>
+	<style>
+		body{
+			font-family: Ariel, sans-serif;
+			padding: 20px;
+		}
+	</style>
+</head>
+<body>
+	<center>
+		<h2> Simple Virtual DOM </h2>
+		<div id="root"></div>
+		<h2>Using Virtual DOM</h2>
+	</center>	
+<br><br>
+<p>
+Virtual DOM JS Code
+<br>
+<pre>
+function createElement(type, props = {}, ...children){
+	return{
+	type,
+	props: {
+		...props,
+		children: children.flat().map(child =>
+		typeof child === "object"
+			? child
+			: createTextElement(child)
+		),
+		},
+	};
+}
+function createTextElement(text) {
+	return {
+	type: "TEXT_ELEMENT",
+	props: {
+		nodeValue: text,
+		children: [],
+		},
+	};
+}
+function render(vdom) {
+	const dom =
+		vdom.type === "TEXT_ELEMENT"
+		?document.createTextNode("")
+		:document.createElement(vdom.type);
+	Object.keys(vdom.props)
+		.filter(k => k !== "children")
+		.forEach(k => dom[k] = vdom.props[k]);
+	vdom.props.children.forEach(child =>
+		dom.appendChild(render(child))
+	);
+	return dom;
+}
+function updateElement(parent,newVNode,oldVNode,index=0){
+	const existing = parent.childNodes[index];
+	if(!oldVNode) {
+		parent.appendChild(render(newVNode));
+	} else if (!newVNode) {
+		parent.removeChild(existing);
+	} else if (newVNode.type !== oldVNode.type) {
+		parent.replaceChild(render(newVNode), existing);
+	} else {
+		updateProps(existing, newVNode.props, oldVNode.props);
+	const newChildren = newVNode.props.children || [];
+	const oldChildren =	oldVNode.props.children || [];
+	for(let i=0; i < newChildren.length || i < oldChildren.length; i++) 
+		{
+			updateElement(existing, newChildren[i], oldChildren[i], i);
+		}
+	}
+}
+function updateProps(dom, newProps, oldProps) {
+	Object.keys(oldProps).forEach(k => {
+		if(k !== "children" && !(k in newProps)) {
+			dom[k] = "";
+		}
+	});
+	Object.keys(newProps).forEach(k => {
+		if(k !== "children") {
+			dom[k] = newProps[k];
+		}
+	});
+}
+const vApp = createElement("div", null,
+	createElement("h2", null, "This text which was earlier written")
+);
+const root = document.getElementById("root");
+let oldVNode=vApp;
+root.appendChild(render(oldVNode));
+setTimeout(()=>{
+	const vApp2 = createElement("div", null,
+	createElement("h2", null, "Has changed to this text after 5 seconds")
+);
+updateElement(root, vApp2, oldVNode);
+oldVNode = vApp2;
+}, 5000);
+</pre>
+</p>	
+<script>
+function createElement(type, props = {}, ...children){
+	return{
+	type,
+	props: {
+		...props,
+		children: children.flat().map(child =>
+		typeof child === "object"
+			? child
+			: createTextElement(child)
+		),
+		},
+	};
+}
+function createTextElement(text) {
+	return {
+	type: "TEXT_ELEMENT",
+	props: {
+		nodeValue: text,
+		children: [],
+		},
+	};
+}
+function render(vdom) {
+	const dom =
+		vdom.type === "TEXT_ELEMENT"
+		?document.createTextNode("")
+		:document.createElement(vdom.type);
+	Object.keys(vdom.props)
+		.filter(k => k !== "children")
+		.forEach(k => dom[k] = vdom.props[k]);
+	vdom.props.children.forEach(child =>
+		dom.appendChild(render(child))
+	);
+	return dom;
+}
+function updateElement(parent,newVNode,oldVNode,index=0){
+	const existing = parent.childNodes[index];
+	if(!oldVNode) {
+		parent.appendChild(render(newVNode));
+	} else if (!newVNode) {
+		parent.removeChild(existing);
+	} else if (newVNode.type !== oldVNode.type) {
+		parent.replaceChild(render(newVNode), existing);
+	} else {
+		updateProps(existing, newVNode.props, oldVNode.props);
+	const newChildren = newVNode.props.children || [];
+	const oldChildren =	oldVNode.props.children || [];
+	for(let i=0; i < newChildren.length || i < oldChildren.length; i++) 
+		{
+			updateElement(existing, newChildren[i], oldChildren[i], i);
+		}
+	}
+}
+function updateProps(dom, newProps, oldProps) {
+	Object.keys(oldProps).forEach(k => {
+		if(k !== "children" && !(k in newProps)) {
+			dom[k] = "";
+		}
+	});
+	Object.keys(newProps).forEach(k => {
+		if(k !== "children") {
+			dom[k] = newProps[k];
+		}
+	});
+}
+const vApp = createElement("div", null,
+	createElement("h2", null, "This text which was earlier written")
+);
+const root = document.getElementById("root");
+let oldVNode=vApp;
+root.appendChild(render(oldVNode));
+setTimeout(()=>{
+	const vApp2 = createElement("div", null,
+	createElement("h2", null, "Has changed to this text after 5 seconds")
+);
+updateElement(root, vApp2, oldVNode);
+oldVNode = vApp2;
+}, 5000);
+</script>
+</body>
+</html>
